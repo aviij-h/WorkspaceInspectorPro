@@ -2214,7 +2214,7 @@ local function main()
 						Decompile = true,
 						RemovePlayerCharacters = false
 					})
-				end)
+				end, "rbxmx")
 			elseif #sList > 1 then
 				for i = 1,#sList do
 					-- sList[i].Obj.Name.." ("..sList[1].Obj.ClassName..")"
@@ -2224,7 +2224,7 @@ local function main()
 							Decompile = true,
 							RemovePlayerCharacters = false
 						})
-					end)
+					end, "rbxmx")
 					
 					task.wait(0.1)
 				end
@@ -11047,7 +11047,7 @@ local function main()
 							window:SetTitle(originalModel.Name.." - عارض النماذج")
 						end
 					end
-				end)
+				end, "rbxmx")
 			end
 		end})
 		
