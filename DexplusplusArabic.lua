@@ -14566,15 +14566,24 @@ Main = (function()
 		env.loadfile = loadfile
 		env.saveinstance = saveinstance or function(obj, filepath, options)
 			if game:GetService("RunService"):IsStudio() then error("Cannot run in Roblox Studio!") end
-			local s, synsaveinstance = pcall(function()
-				local Params = {
-					RepoURL = "https://raw.githubusercontent.com/luau/SynSaveInstance/main/",
-					SSI = "saveinstance",
-				}
-				return loadstring(oldgame:HttpGet(Params.RepoURL .. Params.SSI .. ".luau", true), Params.SSI)()
-			end)
-			if not s or type(synsaveinstance) ~= "function" then
-				error("Failed to load SynSaveInstance: " .. tostring(synsaveinstance))
+			local urls = {
+				"https://raw.githubusercontent.com/luau/UniversalSynSaveInstance/main/saveinstance.luau",
+				"https://codeberg.org/phoriah/UniversalSynSaveInstance/raw/branch/main/saveinstance.luau",
+			}
+			local synsaveinstance, lastErr
+			for _, url in ipairs(urls) do
+				local s, res = pcall(function()
+					return loadstring(oldgame:HttpGet(url, true), "saveinstance")()
+				end)
+				if s and type(res) == "function" then
+					synsaveinstance = res
+					break
+				else
+					lastErr = res
+				end
+			end
+			if type(synsaveinstance) ~= "function" then
+				error("Failed to load UniversalSynSaveInstance: " .. tostring(lastErr))
 			end
 			local function wrappedsaveinstance(o, fp, opts)
 				opts = opts or {}
